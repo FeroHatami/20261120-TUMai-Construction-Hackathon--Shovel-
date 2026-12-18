@@ -9,13 +9,39 @@
 | **Status** | Hackathon prototype, archived. Runs locally; never deployed. |
 | **Live demo** | none. See the video below. |
 
-![Shovel walkthrough: open a tender, see the marked-up document, ask the client, get the bid package, a photo of a printed page, and "What changed?" between two versions](docs/media/shovel-demo.gif)
+### Start here: the whole project in 74 seconds
 
-▶ **Full demo video with voice-over (72 s):** [`demo/Shovel-Demo.mp4`](demo/Shovel-Demo.mp4) · **Slides:** [`docs/slides/Shovel-Slides.pdf`](docs/slides/Shovel-Slides.pdf)
+![Explainer: the problem (an order that grew from €50,000 to €600,000), what Shovel does in four steps, the app on the organisers' real tenders with captions, how it works (rules, prices, AI that must quote), and the measured results](docs/media/shovel-explainer.gif)
+
+*Silent, with captions. Problem → what Shovel does → the app on real tenders → how it works → results.*
+
+▶ **Demo video with voice-over (72 s):** [`demo/Shovel-Demo.mp4`](demo/Shovel-Demo.mp4) · **Pitch slides (7 pages):** [`docs/slides/Shovel-Slides.pdf`](docs/slides/Shovel-Slides.pdf)
+
+## New to construction tendering? Five terms
+
+| Term | Meaning |
+|---|---|
+| **Bill of quantities** (German: *Leistungsverzeichnis*, LV) | The client's list of every piece of work to be priced: item number, a short text, a long text, quantity and unit. A building has one per trade (screed, plumbing, roofing …), often with hundreds of items each. |
+| **Estimator** (*Kalkulator*) | The person at the construction company who reads the bill and prices every item to make a bid. |
+| **GAEB** | The German data-exchange standard for bills of quantities: GAEB XML (`.X83`, `.X84`) and the older fixed-width GAEB 90 (`.D83`, `.D84`). Many bills also arrive only as PDF or on paper. |
+| **Change order** (*Nachtrag*) | Extra payment claimed after the contract when the bill was wrong or incomplete. The source of most cost overruns and disputes. |
+| **Bidder question** (*Bieterfrage*) | A formal written question to the client before the bid deadline, so an unclear item is settled before it is priced. |
 
 ## The problem
 
 Before bidding on a construction job, an estimator has to read the client's bill of quantities: often hundreds or thousands of items, spread over several files and formats. Errors in it (a pipe that is DN 125 in the short text and DN 100 in the long text, work that no trade's bill includes, vague phrases like "including all ancillary work") turn into change orders and disputes later. The Rechnungshof Baden-Württemberg found that change orders added 17 % to the cost of refurbishment projects, and in one case an order for inspection hatches grew from €50,000 to about €600,000. Nobody has time to read 3,000 items twice.
+
+## One finding, start to finish
+
+A real example from the organisers' dataset (`8209.003_Leistungsverzeichnis_leer.X83`, 159 items), produced by the deterministic rule `W-KURZ-LANG` in `Shovel/src/core/rules.ts`:
+
+1. **The tender says two things.** Item 05.01.4, short text: *"Edelstahl-Rohr DN 125"* (stainless pipe, 125 mm nominal diameter). Long text: *"Edelstahlrohr DN 100 …"*. Priced wrong, the difference goes into every metre of pipe, fitting and flange.
+2. **Shovel underlines both quotes** in the document and writes a margin note: *contradiction, short text vs long text, nominal diameter*. It cites the legal basis (VOB/A § 7: a tender must be unambiguous) and suggests a 6 % risk surcharge if it cannot be cleared.
+3. **The estimator clicks "Ask the client".** The question is already drafted, in German, as it goes to the client:
+   > Zu Pos. 05.01.4 „Edelstahl-Rohr DN 125": Kurztext („DN 125") und Langtext („DN 100") widersprechen sich. Wir bitten um Klarstellung, welche Angabe gilt.
+4. **Shovel writes the letter.** Every question the estimator accepted lands in one Word letter to the client; the decisions also go into an Excel review report and a GAEB X84 bid draft with the surcharges.
+
+The same tender has the same contradiction on the matching flange (05.01.46). Shovel finds both.
 
 ## The solution
 
@@ -57,8 +83,8 @@ Findings come from three labelled layers: **rules** and **statistics** are deter
 | **Home:** one drop zone; documents grouped by project, each with what is left to decide. | **Review:** the tender as paper, problems underlined, margin notes with a drafted question and decision buttons. |
 | ![Bid package](docs/media/package.png) | ![What changed](docs/media/compare.png) |
 | **Bid package:** the letter to the client writes itself; risk surcharges, change-order list and three downloads. | **What changed?** Two versions of one tender: changed quantities, texts, new and removed items. |
-| ![Interface gap](docs/media/interface.png) | |
-| **Across trades:** the screed tender says insulation is "by the heating contractor", which none of the other 26 trade tenders of the building contains. | |
+| ![Interface gap](docs/media/interface.png) | ![The app alone](docs/media/shovel-demo.gif) |
+| **Across trades:** the screed tender says insulation is "by the heating contractor", which none of the other 26 trade tenders of the building contains. | **The app alone** (38 s, no captions): the same walkthrough, faster. |
 
 Screenshots and the video show the organisers' anonymised real tenders (`[FIRMA_071]`, `[PERSON_129]` are their placeholders). The changes in the "What changed?" example were made by us for the demo.
 
@@ -109,10 +135,10 @@ Photo/scan OCR only works on a macOS host. Uploaded files are stored on local di
 | Folder | Contents |
 |---|---|
 | [`Shovel/`](Shovel/) | The app: parsers, checks, price book, AI review, server, React front end, tests, demo fixtures |
-| [`demo/`](demo/) | Final demo video, plus the scripts that record it (Playwright walkthrough + local Kokoro voice) |
+| [`demo/`](demo/) | Final demo video and the scripts that record it (Playwright walkthrough + local Kokoro voice); `explainer/` has the cards and recipe for the explainer GIF |
 | [`docs/slides/`](docs/slides/) | Pitch slides (PDF) and their HTML source and build scripts |
 | [`docs/notes/`](docs/notes/) | Research, concept, plan and pitch notes from the hackathon |
-| [`docs/media/`](docs/media/) | GIF and screenshots used in this README |
+| [`docs/media/`](docs/media/) | GIFs and screenshots used in this README |
 | [`tools/playwright/`](tools/playwright/) | Shared Playwright install used by the video, slide and screenshot scripts |
 
 ## What is real and what is not
@@ -121,7 +147,7 @@ Photo/scan OCR only works on a macOS host. Uploaded files are stored on local di
 - **Real data:** tested on the organisers' 43 anonymised real tender files. The dataset itself is not in this repository.
 - **Invented:** the six demo tenders in `Shovel/fixtures/` and their 67 planted defects; the demo revision for "What changed?" (our edits on a real tender); the 166 seed reference prices, surcharge percentages and trade templates, which are our estimates and not verified market prices.
 - **AI:** the live Claude call was **never run** during the hackathon (no API key on the machine). The AI findings shown come from `Shovel/cache/ai/`, produced offline with the same prompt and imported through the same quote check (`scripts/ai-offline.ts`). Their conclusions were not checked by an expert.
-- **Scripted:** the demo video is an automated Playwright walkthrough of the real app, with a synthetic voice.
+- **Scripted:** the demo video is an automated Playwright walkthrough of the real app, with a synthetic voice. The explainer GIF adds cards we wrote in the pitch deck's style around that video (sped up 1.25×); its numbers are the measured ones in Results.
 - **Not solved:** precision judged by a professional estimator; GAEB 2000 (`.P8x`); Excel import tested only on generated layouts; legal references are pointers, not legal advice.
 
 ## What I would do next

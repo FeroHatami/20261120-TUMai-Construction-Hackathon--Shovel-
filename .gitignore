@@ -37,3 +37,7 @@ docs/slides/shots/
 DocPipline/
 CLAUDE.md
 .claude/
+
+# Local archive (Phase 5), never pushed
+_local-only/
+RESTORE.md
