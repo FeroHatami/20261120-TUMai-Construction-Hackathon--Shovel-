@@ -61,16 +61,17 @@ Shovel does the second reading. The document itself is the interface: every prob
 ## Architecture
 
 ```mermaid
-flowchart LR
-  F[GAEB XML · GAEB 90 · PDF · Excel · photo] --> P[Parsers<br/>+ Vision OCR]
-  P --> M[(LV data model)]
-  M --> R[Rules<br/>~45 checks]
-  M --> S[Price book<br/>statistics]
-  M -. optional .-> A[Claude review<br/>quote-validated]
-  R & S & A --> E[Engine<br/>merge · rank by € · fold]
-  E --> API[Hono server<br/>:8787]
-  API --> UI[React UI<br/>marked-up document]
-  UI -- decisions --> X[Exports<br/>.docx · .xlsx · X84]
+flowchart TD
+  F["Tender file<br/>GAEB XML · GAEB 90 · PDF · Excel · photo"] --> P["Parsers + Vision OCR"]
+  P --> M[("One data model<br/>items, texts, quantities")]
+  M --> R["Rules<br/>~45 checks"]
+  M --> S["Price book<br/>statistics"]
+  M -. optional .-> A["Claude review<br/>must quote the tender"]
+  R --> E["Engine<br/>merge · rank by € at stake · fold repeats"]
+  S --> E
+  A --> E
+  E --> UI["Hono server + React UI<br/>the marked-up document"]
+  UI -- "estimator's decisions" --> X["Exports<br/>letter .docx · report .xlsx · bid X84"]
 ```
 
 Findings come from three labelled layers: **rules** and **statistics** are deterministic (the same tender always gives the same result), and the **AI** layer is optional and has to quote the tender. An AI finding whose quote is not found word for word in the item is thrown away, and numbers are always computed, never generated. This keeps the tool explainable to an estimator who has to defend every surcharge and every question to the client.
