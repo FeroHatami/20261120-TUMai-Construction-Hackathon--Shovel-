@@ -10,7 +10,7 @@ cd Shovel && npm run build && npm start
 
 Open http://localhost:8787. The workspace holds the organisers' 43 real files plus the demo revision; it survives restarts. The fictional demo project can be added back with `curl -X POST localhost:8787/api/demo`.
 
-**Demo video:** `Submission/Shovel-Demo.mp4` (made in `Production/Demo/`) – 72 seconds, male Kokoro neural voice, narrated, with subtitles, recorded on the new design.
+**Demo video:** `demo/Shovel-Demo.mp4` (made in `demo/`) – 72 seconds, male Kokoro neural voice, narrated, with subtitles, recorded on the new design.
 
 ## How it looks now (night of 21 Nov)
 
@@ -110,4 +110,4 @@ I have not checked these against the PDFs line by line; the quote check only pro
 - The dataset sits in `Shovel/data/` and a copy in `Shovel/cache/uploads/` (the app's workspace). Both are git-ignored.
 - Research subagents saved a few public files (GAEB schemas, sample files) in the session's temp folder.
 - No git repository was created; nothing was committed or pushed.
-- `Production/Pitch/` holds an unfinished slide-deck draft and four app screenshots from before you said to drop the pitch. Nothing depends on it; delete it if you do not want it. `Shovel/scripts/uishots.mjs` uses the Playwright copy installed there to take review screenshots.
+- `tools/playwright/` holds the Playwright install used by `Shovel/scripts/uishots.mjs`, `demo/make-demo.mjs` and the slide scripts in `docs/slides/`.

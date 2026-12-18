@@ -1,8 +1,8 @@
-// Review screenshots of every screen. Needs the app on :8787 and the Playwright copy in ../Production/Pitch.
+// Review screenshots of every screen. Needs the app on :8787 and the Playwright copy in ../tools/playwright.
 //   node scripts/uishots.mjs <outDir>
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
-const require = createRequire(new URL('../../Production/Pitch/', import.meta.url).pathname);
+const require = createRequire(new URL('../../tools/playwright/', import.meta.url).pathname);
 const { chromium } = require('playwright');
 const out = process.argv[2] || '.';
 mkdirSync(out, { recursive: true });

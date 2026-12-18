@@ -1,8 +1,8 @@
-// Layout audit + screenshots of every slide. Uses the Playwright copy in ../Pitch.  node check.mjs shovel.html
+// Layout audit + screenshots of every slide. Uses the Playwright copy in ../../tools/playwright.  node check.mjs shovel.html
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-const require = createRequire(new URL('../Pitch/', import.meta.url).pathname);
+const require = createRequire(new URL('../../tools/playwright/', import.meta.url).pathname);
 const { chromium } = require('playwright');
 const url = pathToFileURL(resolve(process.argv[2])).href;
 const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());

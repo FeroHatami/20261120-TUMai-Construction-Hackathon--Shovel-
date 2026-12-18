@@ -9,7 +9,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const here = new URL('./', import.meta.url).pathname;
-const require = createRequire(here + '../Pitch/');
+const require = createRequire(here + '../tools/playwright/');
 const { chromium } = require('playwright');
 
 const T = JSON.parse(readFileSync(here + 'build/timing.json', 'utf8'));
@@ -116,7 +116,7 @@ async function search(text) {
 }
 
 // ---------------------------------------------------------------- the walkthrough
-await page.goto('file://' + here + 'build/intro.html');
+await page.goto('file://' + here + 'assets/intro.html');
 await scene('intro', async () => { await wait(200); });
 
 const PHOTO = here + 'assets/estrich-page-photo.jpg';
@@ -226,7 +226,7 @@ await scene('bid', async () => {
   await wait(1400);
 });
 
-await page.goto('file://' + here + 'build/outro.html');
+await page.goto('file://' + here + 'assets/outro.html');
 await scene('outro', async () => { await wait(200); });
 await wait(1200);
 

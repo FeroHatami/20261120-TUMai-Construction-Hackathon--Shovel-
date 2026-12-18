@@ -21,7 +21,7 @@
 
 1. Edit `narration.json` (`say` is spoken, `cap` is the subtitle).
 2. `.tts/venv/bin/python make-voice.py` – voice clips and timings into `build/`.
-3. Start the app (`cd ../../Shovel && npm start`). Make sure `estrich-page-photo.jpg` is **not** in the workspace (the video uploads it live; remove it with `DELETE /api/doc/:id`, the id is in `/api/state`).
+3. Start the app (`cd ../Shovel && npm start`). Make sure `estrich-page-photo.jpg` is **not** in the workspace (the video uploads it live; remove it with `DELETE /api/doc/:id`, the id is in `/api/state`).
 4. `node make-demo.mjs` – records the walkthrough timed to the voice and writes `Shovel-Demo.mp4`. The demo revision `GAEB-[PROJEKT_004]_Nachsendung-1_Demo.X83` must be in the workspace (upload it from `Shovel/fixtures/revision/`). Afterwards delete the uploaded photo again.
 
-Needs ffmpeg and the Playwright copy in `../Pitch/node_modules`.
+Needs ffmpeg and the Playwright copy in `../tools/playwright/` (run `npm install` there once). The title and closing cards are `assets/intro.html` and `assets/outro.html`.

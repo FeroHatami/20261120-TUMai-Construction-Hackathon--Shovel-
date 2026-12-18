@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-const require = createRequire(new URL('../Pitch/', import.meta.url).pathname);
+const require = createRequire(new URL('../../tools/playwright/', import.meta.url).pathname);
 const { chromium } = require('playwright');
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });

@@ -1,7 +1,7 @@
 # Shovel
 
 LV counter-check for estimators. TUM.ai Construction Hackathon 2026, Challenge A.
-Concept, research, plan and pitch are in `../Obsidian/`. Final deliverables are in `../Submission/`.
+Concept, research, plan and pitch notes are in `../docs/notes/`, the slides in `../docs/slides/`, the demo video in `../demo/`.
 
 ## Run
 

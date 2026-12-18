@@ -1,6 +1,6 @@
-// Screenshots of the running app (localhost:8787) for the deck. Uses the Playwright copy in ../Pitch.
+// Screenshots of the running app (localhost:8787) for the deck. Uses the Playwright copy in ../../tools/playwright.
 import { createRequire } from 'node:module';
-const require = createRequire(new URL('../Pitch/', import.meta.url).pathname);
+const require = createRequire(new URL('../../tools/playwright/', import.meta.url).pathname);
 const { chromium } = require('playwright');
 const U = 'http://localhost:8787';
 const b = await chromium.launch();
